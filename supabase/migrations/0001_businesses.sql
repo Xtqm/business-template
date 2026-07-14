@@ -1,0 +1,30 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE public.businesses (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug text UNIQUE NOT NULL,
+    name text NOT NULL,
+    tagline text,
+    industry text NOT NULL,
+    logo_url text,
+    phone text,
+    email text,
+    address_line1 text,
+    address_line2 text,
+    city text,
+    state text,
+    zip text,
+    service_areas text[],
+    business_hours jsonb,
+    social_links jsonb,
+    hero_headline text,
+    hero_subheadline text,
+    hero_image_url text,
+    about_content jsonb,
+    primary_color text DEFAULT '#1a56db',
+    accent_color text DEFAULT '#f59e0b',
+    theme_id text DEFAULT 'modern-clean',
+    is_active boolean DEFAULT true,
+    created_at timestamptz DEFAULT now(),
+    updated_at timestamptz DEFAULT now()
+);
